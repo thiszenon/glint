@@ -1,0 +1,123 @@
+.glint {
+  --glint: var(--text-3);
+  color: var(--text-1);
+  display: inline-block;
+  vertical-align: middle;
+  overflow: visible;
+}
+
+.glint .dot {
+  fill: var(--glint);
+  opacity: 0.6;
+  transition: fill var(--dur-base) var(--ease) opacity var(--dur-base)
+    var(--ease);
+}
+.glint .sweep,
+.glint .wave,
+.glint .pause-a,
+.glint .pause-b,
+.glint .error-diamond {
+  opacity: 0;
+}
+
+.glint .wave {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/*------- States ----------*/
+.glint[data-state="idle"] {
+  --glint: var(--text-3);
+}
+.glint[data-state="idle"] .dot {
+  opacity: 0.6;
+}
+.glint[data-state="fetching"] .dot {
+  opacity: 1;
+}
+
+.glint[data-state="fetching"] .glint-arc {
+  /* l'arc de fetching à ajouter à l'étape 2*/
+}
+.glint[data-state="new"] {
+  --glint: var(--eclat);
+}
+.glint[data-state="new"] .dot {
+  opacity: 1;
+}
+.glint[data-state="error"] {
+  --glint: var(--error);
+}
+.glint[data-state="error"] .dot {
+  opacity: 0;
+}
+.glint[data-state="error"] .error-diamond {
+  opacity: 1;
+  fill: var(--error);
+}
+.glint[data-state="pause"] .dot {
+  opacity: 0;
+}
+.glint[data-state="pause"] .pause-a,
+.glint[data-state="pause"] .pause-b {
+  opacity: 1;
+  fill: var(--text-2);
+}
+
+.glint[data-state="out_of_window"] {
+  --glint: var(--text-3);
+}
+.glint[data-state="out_of_window"] .dot {
+  opacity: 0.4;
+}
+
+/*-----------Animations ---------*/
+.glint[data-event="new"] .dot {
+  transition:
+    fill 120ms linear 300ms,
+    opacity 120ms linear 300ms;
+}
+.glint[data-event="new"] .sweep {
+  animation: gl-sweep var(--dur-glint) var(--ease) both;
+}
+
+.glint[data-event="new"] .wave {
+  animation: gl-wave 700ms var(--ease) 300ms forwards;
+}
+
+@keyframes gl-sweep {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  99% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.5;
+    transform: translateX(112px);
+  }
+}
+
+@keyframes gl-wave {
+  from {
+    opacity: 0;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glint[data-event="new"] .sweep,
+  .glint[data-event="new"] .wave {
+    animation: none;
+  }
+  .glint[data-event="new"] .dot {
+    transition:
+      fill 120ms linear,
+      opacity 120ms linear;
+  }
+}
