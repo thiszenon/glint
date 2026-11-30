@@ -6,8 +6,12 @@ type Dict = Record<string, { fr: string; en: string }>;
 
 const dict: Dict = {
   "empty.noTopics": {
-    fr: "Rien à surveiller pour l'instant. Ajoutez un topic (Rust, LLM, WebGPU…) et Glint vous signalera ce qui bouge. Tout reste sur votre machine.",
-    en: "Nothing to watch yet. Add a topic (Rust, LLMs, WebGPU…) and Glint will flag what's moving. Everything stays on your machine.",
+    fr: "Rien à surveiller pour l'instant. Ajoutez un topic et Glint vous signalera ce qui bouge. Tout reste sur votre machine.",
+    en: "Nothing to watch yet. Add a topic and Glint will flag what's moving. Everything stays on your machine.",
+  },
+  "empty.suggestions": {
+    fr: "Python, Transformers, Algorithmique",
+    en: "Rust, Transformers, Algorithms",
   },
   "empty.upToDate": {
     fr: "À jour. Vous avez tout lu. Dernière récolte il y a {n} min ; Glint vous signalera la suite.",
@@ -37,17 +41,17 @@ const dict: Dict = {
     fr: "« {topic} » ajouté. Première récolte en cours…",
     en: '"{topic}" added. First fetch in progress…',
   },
-  "banner.sourceDown": {
-    fr: "« {source} » ne répond pas (délai dépassé). Les autres sources continuent ; vos trends restent lisibles.",
-    en: '"{source}" isn\'t responding (timed out). Other sources keep running; your trends stay readable.',
+  "banner.sourceUnavailable": {
+    fr: " {source} est indisponible. Glint réessaiera automatiquement. Les autres sources continuent.",
+    en: ' "{source}" is unavailable. Glint will retry automatically. Other sources keep running.',
   },
-  "banner.rateLimit": {
-    fr: "Limite de {source} atteinte. Reprise automatique à {time}. Les autres sources continuent.",
-    en: "{source} rate limit reached. Resuming automatically at {time}. Other sources keep running.",
+  "banner.sourceResumeAt": {
+    fr: "{source} reprendra à {time}. Les autres sources continuent.",
+    en: '"{source}" will resume at {time}. Other sources keep running.',
   },
   "banner.offline": {
-    fr: "Connexion impossible. Glint réessaiera dans {n} min. Vos trends déjà reçues restent lisibles.",
-    en: "Can't connect. Glint will retry in {n} min. Trends you already have stay readable.",
+    fr: "Connexion impossible. Glint réessaiera dans {n} min.",
+    en: "Can't connect. Glint will retry in {n} min.",
   },
 };
 
