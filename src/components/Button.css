@@ -1,0 +1,125 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 0 var(--sp-3);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Tailles */
+.btn-compact {
+  height: 28px;
+}
+.btn-standard {
+  height: 32px;
+}
+.btn-cta {
+  height: 40px;
+  padding: 0 var(--sp-4);
+  font-size: var(--text-body);
+}
+
+/* Focus visible — sur tous les variants */
+.btn:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* Active — micro-recul */
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Disabled */
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Variants ---------- */
+
+.btn-primary {
+  background: var(--cobalt);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--cobalt-hover);
+}
+
+[data-theme="dark"] .btn-primary {
+  color: var(--surface-0);
+}
+
+.btn-secondary {
+  background: var(--surface-1);
+  border-color: var(--border);
+  color: var(--text-1);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text-1);
+}
+
+.btn-danger {
+  background: var(--error);
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+[data-theme="dark"] .btn-danger {
+  color: var(--surface-0);
+}
+
+/* ---------- Loading ---------- */
+
+.btn-loading {
+  cursor: progress;
+}
+
+.btn-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: btn-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-spinner {
+    animation: none;
+    border-top-color: currentColor;
+    border-right-color: transparent;
+  }
+}
