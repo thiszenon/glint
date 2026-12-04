@@ -1,0 +1,67 @@
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 20, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: dialog-fade-in 150ms var(--ease) forwards;
+}
+
+.dialog {
+  background: var(--surface-1);
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--radius-dialog);
+  padding: var(--sp-5);
+  box-shadow: var(--sh-3);
+  animation: dialog-slide-up 200ms var(--ease) forwards;
+}
+
+.dialog-title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 600;
+  color: var(--text-1);
+  margin: 0 0 var(--sp-2) 0;
+}
+
+.dialog-description {
+  font-size: var(--text-body);
+  color: var(--text-2);
+  margin: 0 0 var(--sp-5) 0;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+}
+
+@keyframes dialog-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-overlay,
+  .dialog {
+    animation: none;
+  }
+}
