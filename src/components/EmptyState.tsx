@@ -18,7 +18,7 @@ export default function EmptyState({
   return (
     <div className="empty-state">
       <div className="empty-state-visual">
-        <GlintMark state="idle" size={64} />
+        <GlintMark state="idle" size={48} />
       </div>
       <h2 className="empty-state-title">{title}</h2>
       <p className="empty-state-description">{description}</p>

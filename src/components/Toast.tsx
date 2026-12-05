@@ -45,7 +45,7 @@ export default function Toast({
       className="toast"
       role="status"
       onMouseEnter={() => {
-        /* pause logic */
+        /* logic break */
       }}
     >
       <div className="toast-icon">{renderIcon()}</div>

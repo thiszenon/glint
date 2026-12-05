@@ -28,14 +28,14 @@ export default function ErrorBanner({
         )}
 
         {onDismiss && (
-          <Button
+          <button
             type="button"
             className="error-banner-close"
             onClick={onDismiss}
             aria-label="Masquer l'erreur"
           >
             <X size={16} />
-          </Button>
+          </button>
         )}
       </div>
     </div>

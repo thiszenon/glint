@@ -11,7 +11,7 @@
 
 .empty-state-visual {
   margin-bottom: var(--sp-4);
-  opacity: 0.8; /* L'éclat est discret dans un état vide */
+  opacity: 0.8; /* The glow should be subtle in empty state  */
 }
 
 .empty-state-title {
